@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#f5f5ff",
+                    "on-secondary-container": "#c4abff",
+                    "on-tertiary-fixed": "#001849",
+                    "error-container": "#93000a",
+                    "on-primary-fixed": "#002022",
+                    "on-surface": "#dae2fd",
+                    "surface": "#0b1326",
+                    "primary-fixed": "#7df4ff",
+                    "surface-variant": "#2d3449",
+                    "primary-fixed-dim": "#00dbe9",
+                    "tertiary-container": "#ced8ff",
+                    "on-error-container": "#ffdad6",
+                    "surface-container-low": "#131b2e",
+                    "secondary-fixed-dim": "#d0bcff",
+                    "secondary-container": "#571bc1",
+                    "surface-container": "#171f33",
+                    "outline-variant": "#3b494b",
+                    "on-secondary-fixed": "#23005c",
+                    "on-tertiary": "#002b75",
+                    "surface-tint": "#00dbe9",
+                    "surface-container-high": "#222a3d",
+                    "primary": "#dbfcff",
+                    "secondary": "#d0bcff",
+                    "inverse-primary": "#006970",
+                    "tertiary-fixed": "#dae1ff",
+                    "inverse-surface": "#dae2fd",
+                    "on-primary-container": "#006970",
+                    "on-primary-fixed-variant": "#004f54",
+                    "on-secondary-fixed-variant": "#5516be",
+                    "error": "#ffb4ab",
+                    "on-secondary": "#3c0091",
+                    "surface-dim": "#0b1326",
+                    "on-tertiary-fixed-variant": "#003fa4",
+                    "on-primary": "#00363a",
+                    "outline": "#849495",
+                    "on-surface-variant": "#b9cacb",
+                    "on-error": "#690005",
+                    "tertiary-fixed-dim": "#b3c5ff",
+                    "surface-container-lowest": "#060e20",
+                    "surface-container-highest": "#2d3449",
+                    "inverse-on-surface": "#283044",
+                    "background": "#0b1326",
+                    "on-background": "#dae2fd",
+                    "on-tertiary-container": "#0055d6",
+                    "secondary-fixed": "#e9ddff",
+                    "surface-bright": "#31394d",
+                    "primary-container": "#00f0ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "container-margin": "24px",
+                    "unit": "4px",
+                    "card-padding": "20px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Hanken Grotesk"],
+                    "label-caps": ["JetBrains Mono"],
+                    "data-lg": ["JetBrains Mono"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "data-sm": ["JetBrains Mono"],
+                    "display-lg-mobile": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "label-caps": ["10px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "data-lg": ["20px", {"lineHeight": "1.0", "letterSpacing": "-0.05em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "data-sm": ["12px", {"lineHeight": "1.0", "fontWeight": "500"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            color: #dae2fd;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neural-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(125, 244, 255, 0.1); }
+            50% { box-shadow: 0 0 25px rgba(125, 244, 255, 0.3); }
+        }
+        .scroll-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md overflow-x-hidden pb-24">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-container-margin h-16 shadow-[0_0_15px_rgba(125,244,255,0.1)]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full border border-primary-fixed/30 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A high-tech digital portrait of a professional athlete's face, illuminated by blue holographic interfaces and subtle neon glowing lines, signifying data integration and neuro-performance tracking. The background is a deep, clinical black with soft glassmorphic depth effects." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8BqUySymKcycrSkV-g-GliG_ErJMt_8mEkX7p2RS9wYJXhJp8FTPidVrzJKJjVwrNkWIW19AYdwHPkZ6dlTzyfWfUYFfI78Z5aeqfjsAm2jJZpzhkbth53Ij2trrLfdezmM1ObsRAjgmxKko8zTCEF2xnosmMzTPUwWm4opRT9DkT9oztFAoNWbFNdTWWJzAGgkwIEaNIrxGV6e5j3oFJvxtO5BCOfPJCH-WfgVUgN7NJb4fgRESt8N43rz4CMCq_AZZK4izoskKU"/>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary tracking-tighter">NEURAL FIELD</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-fixed cursor-pointer hover:opacity-80 transition-opacity">sensors</span>
+</div>
+</header>
+<main class="pt-24 px-container-margin max-w-5xl mx-auto space-y-6">
+<!-- Headline Section -->
+<div class="flex flex-col gap-1">
+<span class="font-label-caps text-label-caps text-primary tracking-widest">POST-MATCH COGNITIVE LOG</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Match Performance Analysis</h2>
+<p class="text-on-surface-variant text-sm max-w-md">Comprehensive neuro-telemetry harvested from the neural-link interface during the 90-minute session.</p>
+</div>
+<!-- High-Level Summary Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Accuracy Card -->
+<div class="glass-card p-card-padding rounded-xl relative overflow-hidden neural-pulse border border-white/5">
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase">Metric</span>
+<h3 class="font-headline-md text-headline-md text-primary-fixed">Decision Accuracy</h3>
+</div>
+<span class="font-label-caps text-label-caps text-primary-fixed">LIVE: 100% SYNC</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-primary">92%</span>
+<span class="text-primary-fixed-dim font-data-sm text-data-sm text-green-400">↑ 4.2% VS AVG</span>
+</div>
+<div class="mt-4 h-1 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[92%]"></div>
+</div>
+<!-- Background visual noise/grid -->
+<div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: linear-gradient(#7df4ff 1px, transparent 1px), linear-gradient(90deg, #7df4ff 1px, transparent 1px); background-size: 20px 20px;"></div>
+</div>
+<!-- Fatigue Card -->
+<div class="glass-card p-card-padding rounded-xl relative overflow-hidden border border-white/5">
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase">Metric</span>
+<h3 class="font-headline-md text-secondary">Mental Fatigue</h3>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">NOMINAL</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 bg-primary-container/20 border border-primary-fixed/30 rounded text-primary-fixed font-label-caps text-label-caps">LOW</span>
+<span class="font-data-lg text-data-lg text-on-surface">0.14 <span class="text-xs opacity-50">μS/cm²</span></span>
+</div>
+<p class="mt-4 text-sm text-on-surface-variant">Cognitive load remained within the optimal 'Peak' zone for 82% of the session.</p>
+</div>
+</div>
+<!-- Comparative Chart Section -->
+<section class="glass-card p-card-padding rounded-xl border border-white/5">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline-md text-headline-md">Cross-Domain Comparison</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-primary-fixed"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">SPATIAL</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-secondary"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">TACTICAL</span>
+</div>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-4 md:gap-8 px-4">
+<!-- Q1 -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
+<div class="flex gap-1 w-full items-end justify-center h-full">
+<div class="w-4 md:w-8 bg-primary-fixed/80 group-hover:bg-primary-fixed transition-all" style="height: 70%;"></div>
+<div class="w-4 md:w-8 bg-secondary/80 group-hover:bg-secondary transition-all" style="height: 60%;"></div>
+</div>
+<span class="font-label-caps text-label-caps">Q1</span>
+</div>
+<!-- Q2 -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
+<div class="flex gap-1 w-full items-end justify-center h-full">
+<div class="w-4 md:w-8 bg-primary-fixed/80 group-hover:bg-primary-fixed transition-all" style="height: 85%;"></div>
+<div class="w-4 md:w-8 bg-secondary/80 group-hover:bg-secondary transition-all" style="height: 92%;"></div>
+</div>
+<span class="font-label-caps text-label-caps">Q2</span>
+</div>
+<!-- Q3 -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
+<div class="flex gap-1 w-full items-end justify-center h-full">
+<div class="w-4 md:w-8 bg-primary-fixed/80 group-hover:bg-primary-fixed transition-all" style="height: 95%;"></div>
+<div class="w-4 md:w-8 bg-secondary/80 group-hover:bg-secondary transition-all" style="height: 75%;"></div>
+</div>
+<span class="font-label-caps text-label-caps">Q3</span>
+</div>
+<!-- Q4 -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
+<div class="flex gap-1 w-full items-end justify-center h-full">
+<div class="w-4 md:w-8 bg-primary-fixed/80 group-hover:bg-primary-fixed transition-all" style="height: 80%;"></div>
+<div class="w-4 md:w-8 bg-secondary/80 group-hover:bg-secondary transition-all" style="height: 85%;"></div>
+</div>
+<span class="font-label-caps text-label-caps">Q4</span>
+</div>
+</div>
+</section>
+<!-- Peak Neural Events List -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md uppercase tracking-tight">Peak Neural Events</h3>
+<span class="material-symbols-outlined text-on-surface-variant">history</span>
+</div>
+<div class="space-y-3">
+<!-- Event 1 -->
+<div class="glass-card p-4 rounded-lg flex items-center justify-between border-l-2 border-primary-fixed hover:bg-surface-variant/30 transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 flex items-center justify-center bg-primary-fixed/10 text-primary-fixed rounded">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div>
+<p class="font-headline-md text-[18px] text-on-surface">Goal Assist: 100% Focus</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">MATCH TIME: 42:14 | ALPHA WAVE PEAK</p>
+</div>
+</div>
+<span class="font-data-sm text-data-sm text-primary-fixed group-hover:translate-x-1 transition-transform">DETAILS →</span>
+</div>
+<!-- Event 2 -->
+<div class="glass-card p-4 rounded-lg flex items-center justify-between border-l-2 border-on-secondary-container hover:bg-surface-variant/30 transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 flex items-center justify-center bg-secondary/10 text-secondary rounded">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<div>
+<p class="font-headline-md text-[18px] text-on-surface">Tactical Pivot Detection</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">MATCH TIME: 18:05 | PATTERN RECOGNITION +15%</p>
+</div>
+</div>
+<span class="font-data-sm text-data-sm text-primary-fixed group-hover:translate-x-1 transition-transform">DETAILS →</span>
+</div>
+<!-- Event 3 -->
+<div class="glass-card p-4 rounded-lg flex items-center justify-between border-l-2 border-primary-fixed-dim hover:bg-surface-variant/30 transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 flex items-center justify-center bg-primary-fixed-dim/10 text-primary-fixed-dim rounded">
+<span class="material-symbols-outlined">visibility</span>
+</div>
+<div>
+<p class="font-headline-md text-[18px] text-on-surface">Ultra-Wide Scanning</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">MATCH TIME: 72:30 | 270° AWARENESS TRIGGER</p>
+</div>
+</div>
+<span class="font-data-sm text-data-sm text-primary-fixed group-hover:translate-x-1 transition-transform">DETAILS →</span>
+</div>
+</div>
+</section>
+<!-- Insights Summary (Technical Aesthetic) -->
+<div class="glass-card p-card-padding rounded-xl border border-white/5 border-dashed">
+<h4 class="font-label-caps text-label-caps text-primary mb-2">NEURO-ADVISORY</h4>
+<p class="text-sm italic text-on-surface-variant leading-relaxed">
+                Analysis suggests a high "Flow State" index during the second quarter. Recommendation: Increase pre-match theta-wave induction by 4 minutes to accelerate synchronization. Spatial processing plateaued in Q4, likely due to hydration-linked electrolyte shifts.
+            </p>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full h-20 z-50 bg-surface/60 backdrop-blur-xl border-t border-white/10 flex justify-around items-center px-8 pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
+<button class="flex flex-col items-center justify-center text-on-surface-variant/50 hover:text-primary-fixed-dim transition-colors group">
+<span class="material-symbols-outlined text-[28px] mb-1 group-active:scale-110 transition-transform">psychology</span>
+<span class="font-label-caps text-label-caps">LIVE</span>
+</button>
+<button class="flex flex-col items-center justify-center text-primary-fixed animate-pulse group">
+<span class="material-symbols-outlined text-[28px] mb-1 group-active:scale-110 transition-transform">analytics</span>
+<span class="font-label-caps text-label-caps">STATS</span>
+</button>
+</nav>
+<!-- Interactive Elements via JavaScript -->
+<script>
+        // Simple animation for the bar charts on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const bars = document.querySelectorAll('.flex-1 div div');
+            bars.forEach(bar => {
+                const targetHeight = bar.style.height;
+                bar.style.height = '0%';
+                setTimeout(() => {
+                    bar.style.transition = 'height 1.5s cubic-bezier(0.16, 1, 0.3, 1)';
+                    bar.style.height = targetHeight;
+                }, 200);
+            });
+        });
+    </script>
+</body></html>
